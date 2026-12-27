@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0f1c">
+<title>El Pozo · 26 m hacia el centro de la Tierra</title>
+<meta name="description" content="Un pozo de ficción que va al centro de la Tierra. Mide 26 m: cada seguidor cava uno. Comenta un emoji y tu nombre se queda grabado en una piedra.">
+<meta property="og:url" content="https://planetadesdecero.com/pozo/"><meta property="og:image" content="https://planetadesdecero.com/pozo/img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="El Pozo">
+<meta property="og:title" content="El Pozo · va al centro de la Tierra"><meta property="og:description" content="Mide 26 metros: cada seguidor cava uno. Comenta un emoji y tu nombre se queda en una piedra. Busca la tuya.">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.webp" type="image/webp">
+<link rel="preload" href="letras/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=ce5c8da864">
+</head>
+<body class="cargando abierto">
+<canvas id="lienzo" role="img" aria-label="El pozo por dentro, con Candil, un farol de latón, colgado de su cuerda"></canvas>
+<div id="fijo" aria-hidden="true"></div>
+<div id="velo" aria-hidden="true"></div>
+
+<div id="barra" aria-hidden="true"><b class="ba-cero">0 m</b><div class="ba-tubo"><i class="ba-cavado"></i><i class="ba-roto"></i><i class="ba-tu"></i></div><b class="ba-n"></b><span class="ba-farol"><svg viewBox="0 0 48 62"><path d="M13 20a11 11 0 0 1 22 0" fill="none" stroke="#d9a441" stroke-width="4"/><path d="M4 31 14 16h20l10 15z" fill="#d9a441"/><path d="M9 31h30v20H9z" fill="#fff3cf"/><path d="M17 33q7-5 14 0 1 9-7 17-8-8-7-17" fill="#ff9a26"/><path d="M4 50h40v10H4z" rx="4" fill="#b98427"/></svg></span><b class="ba-fin">Centro<br>de la<br>Tierra</b></div>
+
+<main>
+<section id="arriba" hidden aria-hidden="true"><p></p></section>
+
+<section id="portada">
+  <header>
+    <p class="marca">EL POZO <a href="https://www.instagram.com/pozodesdecero/" target="_blank" rel="noopener">@pozodesdecero</a></p>
+    <h1><span class="sr">El pozo mide </span><b id="n">26</b> <i>m</i></h1>
+    <p class="de">DE 6.371.000 m</p>
+    <p class="va" id="va" hidden></p>
+  </header>
+  <div class="pie-portada">
+    <p class="regla"><b>1 seguidor = 1 metro.</b> Comenta un emoji y tu nombre se queda en una piedra.</p>
+    <form class="busca" data-busca role="search"><label class="sr" for="q1">Busca tu piedra por tu nombre de usuario</label><input id="q1" name="q" type="text" placeholder="Busca tu piedra: tu usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" enterkeyhint="search"><button type="submit">Buscar</button></form>
+    <div class="tira" id="tira"></div>
+    <button class="baja" type="button" data-ir="como"><span>Baja con el dedo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg></button>
+    <p class="hace" data-hace></p>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <div class="laja ancha">
+    <h2 id="t-como">Un pozo que va al centro de la Tierra</h2>
+    <p class="gordo" data-meta></p>
+    <p>Lo cavamos entre todos y la cifra es la de verdad: los seguidores de Instagram y de YouTube, sumados. Si alguien se va, el pozo mengua un metro.</p>
+  </div>
+
+  <div class="laja paso">
+    <span class="num" aria-hidden="true">1</span>
+    <h3>Síguenos <em>= 1 metro más</em></h3>
+    <p>Cada persona nueva cava un metro. Uno, siempre uno.</p>
+    <p class="botones"><a class="bt ambar" href="https://www.instagram.com/pozodesdecero/" target="_blank" rel="noopener">Seguir en Instagram</a><a class="bt" href="https://www.youtube.com/@pozodesdecero" target="_blank" rel="noopener">Suscribirme en YouTube</a></p>
+  </div>
+
+  <div class="laja paso">
+    <span class="num" aria-hidden="true">2</span>
+    <h3>Comenta un emoji <em class="tq">= votas y grabas tu nombre</em></h3>
+    <p>Hazlo en cualquier vídeo. Tu usuario y tu emoji se quedan en una piedra, en el metro por el que iba el pozo cuando comentaste. Una piedra por persona.</p>
+    <div class="prueba"><div class="piedra enc" id="muestra"><span></span><b>tu nombre</b></div>
+      <label class="sr" for="q2">Prueba cómo quedaría tu nombre</label><input id="q2" type="text" placeholder="Prueba con tu usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30">
+      <div class="emojis" id="emojis" role="group" aria-label="Elige un emoji para la prueba"></div>
+      <small>Es solo una prueba. Para grabarla de verdad hay que comentar en un vídeo.</small></div>
+  </div>
+
+  <div class="laja paso">
+    <span class="num" aria-hidden="true">3</span>
+    <h3>Candil baja a mirar</h3>
+    <p>Aquí no baja nadie: baja Candil, un farol de latón. Es valiente a ratos. Cada vídeo enseña un poco más y lo que se hace lo decidís con el emoji.</p>
+  </div>
+
+  <div class="laja" id="voto"></div>
+  <div class="laja" id="hoy"></div>
+
+  <div class="laja ancha" id="eventos"></div>
+
+  <div class="laja ancha">
+    <h2>Dudas</h2>
+    <details><summary>¿Seguir graba mi nombre?</summary><p>No. Seguir cava un metro, pero no podemos saber quién eres. Lo que graba tu nombre es comentar un emoji.</p></details>
+    <details><summary>He comentado y mi piedra no sale</summary><p>Los comentarios se leen cada cierto tiempo, no al momento. Arriba pone cuándo fue la última lectura. Si tu metro ya está lleno, tu piedra va al hueco libre más cercano; y si no queda ninguno, espera a que se cave otro metro.</p></details>
+    <details><summary>¿Puedo cambiar de piedra o de emoji?</summary><p>La piedra se queda con el primer emoji que dejaste y no se mueve. Los siguientes emojis votan y la encienden.</p></details>
+    <details id="quitar"><summary>Quiero quitar mi nombre</summary><p>Comenta «BORRAR» en cualquier vídeo, desde la misma cuenta, o escríbenos a @pozodesdecero. La piedra se queda en blanco en la siguiente lectura.</p></details>
+    <details><summary>¿Es un pozo de verdad?</summary><p>No, es un cuento hecho por ordenador. Las cifras y los nombres sí son de verdad. No entres nunca en un pozo ni en una cueva: aquí solo baja un farol.</p></details>
+  </div>
+</section>
+
+<section id="boca" aria-labelledby="t-boca"><div class="corro" data-corro></div><div class="letrero"><h2 id="t-boca">Metro 0 · La boca</h2><p data-boca></p></div></section>
+<section id="hondo" aria-label="El pozo, metro a metro" hidden><div id="filas"></div></section>
+
+<section id="fondo" aria-labelledby="t-fondo">
+  <div class="laja ancha final"><h2 id="t-fondo">Aún no hemos llegado</h2><p class="gordo" data-faltan></p><p>Cada seguidor cava uno.</p>
+    <p class="botones"><a class="bt ambar" href="https://www.instagram.com/pozodesdecero/" target="_blank" rel="noopener">Seguir en Instagram</a><a class="bt" href="https://www.youtube.com/@pozodesdecero" target="_blank" rel="noopener">Suscribirme en YouTube</a></p></div>
+  <footer>
+    <p><b>Esto es un cuento.</b> No te metas en pozos ni en cuevas: aquí baja un farol.</p>
+    <p>Solo sale tu nombre de usuario público y tu emoji. <a href="#quitar">Cómo quitar tu nombre</a>.</p>
+    <p>Sin cookies ni contadores de visitas. Tu móvil recuerda cuándo viniste y el nombre que buscaste; eso no sale de él. <button type="button" class="enlace" id="olvida">Olvidarlo</button></p>
+    <p><a href="?sencilla" id="cambia">Ver la versión sencilla, sin 3D</a></p>
+  </footer>
+</section>
+</main>
+
+<p id="frontera" hidden>Candil aún no ha bajado hasta aquí</p>
+<nav id="muelle" aria-label="Moverse por el pozo" hidden>
+  <button type="button" data-ir="portada" aria-label="Subir arriba del todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14l7-7 7 7M12 7v13M5 3h14"/></svg></button>
+  <button type="button" id="metro"><b></b><small></small></button>
+  <button type="button" data-abre="buscador" aria-label="Buscar tu piedra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  <button type="button" data-ir="fondo" aria-label="Bajar al fondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10l7 7 7-7M12 17V4M5 21h14"/></svg></button>
+</nav>
+
+<dialog id="buscador" aria-labelledby="t-buscador"><h2 id="t-buscador">Busca tu piedra</h2><form class="busca" data-busca role="search"><label class="sr" for="q3">Tu nombre de usuario</label><input id="q3" name="q" type="text" placeholder="Tu usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" enterkeyhint="search"><button type="submit">Buscar</button></form><p class="bajito">Se busca en tu móvil. Lo que escribes no se envía a ningún sitio.</p><button type="button" class="cierra" data-cierra aria-label="Cerrar">×</button></dialog>
+<dialog id="ficha" aria-live="polite"><div class="dentro"></div><button type="button" class="cierra" data-cierra aria-label="Cerrar">×</button></dialog>
+<p id="susurro" role="status"></p>
+<script type="application/json" id="estado">{"n":26,"m":0,"luz":0,"piedras":10,"boca":10,"cola":0,"encendidas":10,"leido":"2026-12-27T09:35:27.824Z","parte":"Hoy: 26 metros. Candil dice que le duele la cuerda.","liston":{"m":60,"t":"una piscina de buceo que fue la más honda del mundo al abrir, en 2021"},"pasados":[],"video":{"titulo":"Este pozo va al centro de la Tierra","ig":"https://www.instagram.com/reel/Dhb6cQylWCz/","yt":"https://www.youtube.com/shorts/ULvG-lePc08","votos":[{"emoji":"💪","texto":"Arrancar","n":0},{"emoji":"✋","texto":"Dejar","n":1}],"cierra":null},"estreno":null,"descubierto":[],"direccion":"","tramos":{"b":"2b3a1ded1d"},"indice":{"ru":"67ac80d82f","jo":"1eb64a5f77","ra":"4c55e3eadb","el":"e0e8b99432","ma":"67f31c34d5","no":"22f8d16bb9","ax":"aca608d488","fe":"c5d30d56e1","l_":"77b3ab913d","un":"2eda61fd45"}}</script>
+<script type="module" src="js/pozo.js?v=ce5c8da864"></script>
+</body>
+</html>
